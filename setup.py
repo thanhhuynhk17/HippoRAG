@@ -39,5 +39,8 @@ setuptools.setup(
     ],
     extras_require={
         "milvus": ["pymilvus[milvus_lite]>=2.4.2"],
+        # Required for openie_mode='baml' (src/hipporag/information_extraction/openie_baml.py).
+        # Keep in sync with the `version` pinned in baml_src/openie.baml's generator block.
+        "baml": ["baml-py==0.226.1"],
     },
 )

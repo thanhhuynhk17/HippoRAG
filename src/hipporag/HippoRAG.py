@@ -142,6 +142,11 @@ class HippoRAG:
         elif self.global_config.openie_mode == 'Transformers-offline':
             from .information_extraction.openie_transformers_offline import TransformersOfflineOpenIE
             self.openie = TransformersOfflineOpenIE(self.global_config)
+        elif self.global_config.openie_mode == 'baml':
+            # Imported lazily so the baml_client codegen and baml-py dependency
+            # are only required when this mode is actually selected.
+            from .information_extraction.openie_baml import BAMLOpenIE
+            self.openie = BAMLOpenIE(self.global_config)
 
         self.graph = self.initialize_graph()
 

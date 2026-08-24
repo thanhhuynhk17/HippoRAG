@@ -6,11 +6,11 @@ from .openie_openai import ChunkInfo
 from ..utils.misc_utils import NerRawOutput, TripleRawOutput
 from ..utils.logging_utils import get_logger
 
-# Import the auto-generated BAML client
-try:
-    from baml_client import baml_async as b
-except ImportError:
-    from baml_client import b
+# Import the auto-generated BAML client. Import explicitly from `async_client`
+# rather than the top-level `baml_client` package: the top-level `b` resolves
+# to whichever client `default_client_mode` in the generator block picks, and
+# this module always awaits calls, so it needs the async client unconditionally.
+from baml_client.async_client import b
 
 logger = get_logger(__name__)
 

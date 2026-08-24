@@ -122,9 +122,9 @@ class BaseConfig:
         default="openie_openai_gpt",
         metadata={"help": "Class name indicating which information extraction model to use."}
     )
-    openie_mode: Literal["offline", "online"] = field(
+    openie_mode: Literal["offline", "online", "Transformers-offline", "baml"] = field(
         default="online",
-        metadata={"help": "Mode of the OpenIE model to use."}
+        metadata={"help": "Mode of the OpenIE model to use. 'baml' uses the BAML-based schema-aligned extractor (see baml_src/openie.baml)."}
     )
     skip_graph: bool = field(
         default=False,
